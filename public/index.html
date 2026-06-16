@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Silent Hugs</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Loading Screen -->
+        <div id="loading" class="screen">
+            <div class="loader"></div>
+            <p>Loading...</p>
+        </div>
+
+        <!-- Onboarding Screen -->
+        <div id="onboarding" class="screen hidden">
+            <h1>💙 Welcome to Silent Hugs</h1>
+            <p>Let's set up your profile</p>
+            
+            <div class="form-group">
+                <label>I am a:</label>
+                <select id="gender">
+                    <option value="man">Man</option>
+                    <option value="woman">Woman</option>
+                    <option value="non-binary">Non-binary</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Looking for:</label>
+                <select id="target_gender">
+                    <option value="women">Women</option>
+                    <option value="men">Men</option>
+                    <option value="everyone">Everyone</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Date of Birth:</label>
+                <input type="date" id="dob" max="2006-01-01">
+            </div>
+
+            <div class="form-group">
+                <label>Bio (200 chars max):</label>
+                <textarea id="bio" maxlength="200" placeholder="Tell something about yourself..."></textarea>
+            </div>
+
+            <button onclick="app.saveProfile()" class="btn-primary">Continue</button>
+        </div>
+
+        <!-- Main Feed Screen -->
+        <div id="feed" class="screen hidden">
+            <div class="header">
+                <h2>💙 Discover</h2>
+                <div class="coins">
+                    <span id="coin-count">50</span> 💰
+                </div>
+            </div>
+
+            <div id="feed-grid" class="feed-grid">
+                <!-- Profile cards will be inserted here -->
+            </div>
+
+            <div class="bottom-nav">
+                <button onclick="app.showScreen('feed')" class="nav-btn active">
+                    🏠 Feed
+                </button>
+                <button onclick="app.showScreen('likes')" class="nav-btn">
+                    ❤️ Likes
+                </button>
+                <button onclick="app.showScreen('matches')" class="nav-btn">
+                    🔥 Matches
+                </button>
+                <button onclick="app.showScreen('tasks')" class="nav-btn">
+                    🎁 Tasks
+                </button>
+                <button onclick="app.showScreen('profile')" class="nav-btn">
+                    👤 Profile
+                </button>
+            </div>
+        </div>
+
+        <!-- Likes Screen -->
+        <div id="likes" class="screen hidden">
+            <div class="header">
+                <button onclick="app.showScreen('feed')" class="back-btn">←</button>
+                <h2>Who Liked You</h2>
+            </div>
+            <div id="likes-list" class="likes-list">
+                <!-- Likes will be shown here -->
+            </div>
+        </div>
+
+        <!-- Matches Screen -->
+        <div id="matches" class="screen hidden">
+            <div class="header">
+                <button onclick="app.showScreen('feed')" class="back-btn">←</button>
+                <h2>Your Matches</h2>
+            </div>
+            <div id="matches-list" class="matches-list">
+                <!-- Matches will be shown here -->
+            </div>
+        </div>
+
+        <!-- Tasks Screen -->
+        <div id="tasks" class="screen hidden">
+            <div class="header">
+                <button onclick="app.showScreen('feed')" class="back-btn">←</button>
+                <h2>🎁 Earn Coins</h2>
+                <div class="coins">
+                    <span id="task-coin-count">50</span> 💰
+                </div>
+            </div>
+
+            <div class="tasks-container">
+                <div class="task-card">
+                    <div class="task-info">
+                        <h3>🎯 Daily Check-in</h3>
+                        <p>Check in daily to earn coins</p>
+                        <span class="task-reward">+5-50 coins</span>
+                    </div>
+                    <button onclick="app.dailyCheckin()" class="task-btn">Check In</button>
+                </div>
+
+                <div class="task-card">
+                    <div class="task-info">
+                        <h3>📺 Watch Ad</h3>
+                        <p>Watch a short video ad</p>
+                        <span class="task-reward">+10 coins</span>
+                    </div>
+                    <button onclick="app.watchAd()" class="task-btn">Watch</button>
+                </div>
+
+                <div class="task-card">
+                    <div class="task-info">
+                        <h3>👥 Invite Friends</h3>
+                        <p>Share your referral link</p>
+                        <span class="task-reward">+20 coins/friend</span>
+                    </div>
+                    <button onclick="app.shareReferral()" class="task-btn">Invite</button>
+                </div>
+
+                <div class="task-card">
+                    <div class="task-info">
+                        <h3>📢 Join Channel</h3>
+                        <p>Join our official Telegram channel</p>
+                        <span class="task-reward">+30 coins</span>
+                    </div>
+                    <button onclick="app.joinChannel()" class="task-btn">Join</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Screen -->
+        <div id="profile" class="screen hidden">
+            <div class="header">
+                <button onclick="app.showScreen('feed')" class="back-btn">←</button>
+                <h2>Profile</h2>
+            </div>
+            <div class="profile-info">
+                <p id="profile-name"></p>
+                <p id="profile-bio"></p>
+                <div class="stats">
+                    <div>
+                        <strong id="reactions-today">0</strong>
+                        <span>Reactions Today</span>
+                    </div>
+                    <div>
+                        <strong id="total-matches">0</strong>
+                        <span>Matches</span>
+                    </div>
+                </div>
+                <button onclick="app.dailyCheckin()" class="btn-primary">
+                    🎁 Daily Check-in
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
