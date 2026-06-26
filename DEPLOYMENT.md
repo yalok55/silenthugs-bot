@@ -1,187 +1,184 @@
-# 🚀 Silent Hugs - Deployment Guide
+# 🚀 Deployment Guide - Dategram India
 
-## 📦 Deploy to Render.com (100% Free)
+## Free Hosting Setup (Zero Cost)
 
-### Step 1: Prepare Code for GitHub
+### 1. Database: Supabase (Free)
 
-1. **Install Git** (if not installed):
-   - Download: https://git-scm.com/download/win
-   - Install with default settings
-
-2. **Initialize Git Repository:**
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit - Silent Hugs Bot"
+1. Go to [supabase.com](https://supabase.com)
+2. Create new project
+3. Get connection details from Settings → Database
+4. Update `.env`:
    ```
-
-3. **Create GitHub Repository:**
-   - Go to: https://github.com/new
-   - Repository name: `silenthugs-bot`
-   - Make it Private
-   - Click "Create repository"
-
-4. **Push Code to GitHub:**
-   ```bash
-   git remote add origin https://github.com/YOUR_USERNAME/silenthugs-bot.git
-   git branch -M main
-   git push -u origin main
-   ```
-
----
-
-### Step 2: Deploy Database (Supabase - Free)
-
-1. **Go to Supabase:**
-   - Website: https://supabase.com
-   - Click "Start your project"
-   - Sign in with GitHub
-
-2. **Create New Project:**
-   - Organization: Create new (any name)
-   - Project Name: `silenthugs-db`
-   - Database Password: (generate strong password - save it!)
-   - Region: Choose nearest
-   - Click "Create new project"
-
-3. **Wait 2-3 minutes** for database to initialize
-
-4. **Get Connection String:**
-   - Go to Project Settings → Database
-   - Copy "Connection string" (URI format)
-   - It looks like: `postgresql://postgres:[password]@[host]:5432/postgres`
-
-5. **Run Database Setup:**
-   - Go to SQL Editor in Supabase
-   - Copy contents of `database-schema.sql`
-   - Paste and run
-
----
-
-### Step 3: Deploy Backend (Render.com - Free)
-
-1. **Go to Render:**
-   - Website: https://render.com
-   - Click "Get Started"
-   - Sign in with GitHub
-
-2. **Create New Web Service:**
-   - Click "New +" → "Web Service"
-   - Connect your GitHub repository
-   - Select `silenthugs-bot`
-
-3. **Configure Service:**
-   - Name: `silenthugs-backend`
-   - Environment: `Node`
-   - Build Command: `npm install`
-   - Start Command: `npm start`
-   - Instance Type: `Free`
-
-4. **Add Environment Variables:**
-   Click "Advanced" → "Add Environment Variable"
-   
-   ```
-   BOT_TOKEN=8965057485:AAFEdtxEq-IqThkdnlB4XnmcRsxlujUYXQo
-   BOT_USERNAME=SilentHugs_bot
-   MINI_APP_URL=https://silenthugs-backend.onrender.com
-   DB_HOST=(from Supabase connection string)
+   DB_HOST=db.xxx.supabase.co
    DB_PORT=5432
    DB_USER=postgres
-   DB_PASSWORD=(your Supabase password)
+   DB_PASSWORD=your_password
    DB_NAME=postgres
-   PORT=3000
-   NODE_ENV=production
-   FREE_REACTIONS_PER_DAY=20
-   INITIAL_COINS=50
    ```
 
-5. **Deploy:**
-   - Click "Create Web Service"
-   - Wait 5-10 minutes for build
+### 2. Media Storage: Cloudinary (Free)
 
-6. **Get Your URL:**
-   - After deployment: `https://silenthugs-backend.onrender.com`
-   - Copy this URL
+1. Sign up at [cloudinary.com](https://cloudinary.com)
+2. Get API credentials from Dashboard
+3. Update `.env`:
+   ```
+   CLOUDINARY_CLOUD_NAME=xxx
+   CLOUDINARY_API_KEY=xxx
+   CLOUDINARY_API_SECRET=xxx
+   ```
 
----
+### 3. Backend: Railway.app (Free)
 
-### Step 4: Update Bot with Production URL
+1. Install Railway CLI: `npm i -g @railway/cli`
+2. Login: `railway login`
+3. Initialize: `railway init`
+4. Add environment variables:
+   ```bash
+   railway variables set BOT_TOKEN=xxx
+   railway variables set MINI_APP_URL=https://yourapp.up.railway.app
+   # Add all other variables
+   ```
+5. Deploy: `railway up`
 
-1. **Update MINI_APP_URL:**
-   - In Render dashboard → Environment
-   - Change `MINI_APP_URL` to your Render URL
-   - Click "Save Changes"
-   - Service will auto-redeploy
+### 4. Frontend: Vercel (Free)
 
----
+1. Install Vercel CLI: `npm i -g vercel`
+2. Build frontend: `npm run build`
+3. Deploy: `cd dist/public && vercel`
+4. Set custom domain (optional)
 
-### Step 5: Test Your Bot! 🎉
+### 5. Configure Telegram Bot
 
-1. Open Telegram
-2. Search: `@SilentHugs_bot`
-3. Send: `/start`
-4. Click: **🚀 Open Silent Hugs**
-5. **IT WORKS!** 🎊
+1. Open @BotFather
+2. Send `/setmenubutton`
+3. Choose your bot
+4. Set button text: "Open Dategram"
+5. Set Web App URL: Your Vercel URL
 
----
+## Alternative: Single Server Deployment
 
-## ✅ Success Checklist
-
-- [ ] Code pushed to GitHub
-- [ ] Supabase database created
-- [ ] Database schema deployed
-- [ ] Render backend deployed
-- [ ] Environment variables set
-- [ ] Bot tested in Telegram
-- [ ] Mini App opens successfully
-
----
-
-## 🐛 Troubleshooting
-
-### Issue: Build fails on Render
-**Solution:** Check build logs, ensure all dependencies in package.json
-
-### Issue: Database connection fails
-**Solution:** Verify DB credentials in environment variables
-
-### Issue: Bot doesn't respond
-**Solution:** Check Render logs, ensure BOT_TOKEN is correct
-
-### Issue: Mini App blank screen
-**Solution:** Check browser console, verify MINI_APP_URL is set correctly
-
----
-
-## 📊 What's Deployed
-
-- ✅ Backend API (Express)
-- ✅ Telegram Bot (Telegraf)
-- ✅ Database (PostgreSQL on Supabase)
-- ✅ Mini App UI (served from /public)
-
----
-
-## 💰 Cost: $0/month
-
-- Render: Free tier (750 hours/month)
-- Supabase: Free tier (500MB database)
-- Total: **100% FREE!**
-
----
-
-## 🔄 Auto Deploy
-
-Any push to GitHub main branch will auto-deploy to Render!
+### Railway.app (All-in-One)
 
 ```bash
-git add .
-git commit -m "Update feature"
-git push origin main
+# Clone repo
+git clone your-repo
+cd dategram-india
+
+# Install
+npm install
+
+# Build
+npm run build
+
+# Deploy to Railway
+railway up
 ```
 
-Render automatically rebuilds and redeploys. 🚀
+Railway will:
+- Detect Node.js
+- Run `npm install`
+- Run `npm start`
+- Assign public URL
+
+## Environment Variables Checklist
+
+Required for production:
+- [x] `BOT_TOKEN` - From @BotFather
+- [x] `MINI_APP_URL` - Your deployed URL
+- [x] `DB_HOST` - Supabase host
+- [x] `DB_PASSWORD` - Database password
+- [x] `CLOUDINARY_*` - Media upload credentials
+- [x] `RAZORPAY_*` - Payment gateway keys
+- [x] `ADMIN_TELEGRAM_ID` - Your Telegram ID
+
+## Post-Deployment Steps
+
+1. **Test Video Upload:**
+   - Start bot with `/start`
+   - Complete verification
+   - Check Cloudinary dashboard for video
+
+2. **Configure Webhooks:**
+   ```bash
+   curl -X POST https://api.telegram.org/bot<TOKEN>/setWebhook \
+     -H "Content-Type: application/json" \
+     -d '{"url": "https://yourapp.railway.app/webhook"}'
+   ```
+
+3. **Test Admin Bot:**
+   - Start admin bot
+   - Check verification queue
+   - Approve a test profile
+
+4. **Payment Testing:**
+   - Use Razorpay test mode
+   - Test UPI payment flow
+   - Verify webhook integration
+
+## Monitoring
+
+### Railway Dashboard
+- View logs: `railway logs`
+- Check metrics: Memory, CPU usage
+- Monitor deployments
+
+### Database
+- Supabase dashboard for queries
+- Table editor for manual edits
+- SQL editor for analytics
+
+## Scaling (When You Grow)
+
+**Free Tier Limits:**
+- Railway: 500 hours/month, 512MB RAM
+- Supabase: 500MB database
+- Cloudinary: 25 credits/month
+
+**When to Upgrade:**
+- 1000+ users → Railway Pro ($5/month)
+- 10,000+ users → Dedicated database
+- High video uploads → Cloudinary paid plan
+
+## Troubleshooting
+
+### Bot Not Responding
+```bash
+railway logs --tail 100
+# Check for errors
+```
+
+### Database Connection Issues
+```bash
+# Test connection
+psql -h db.xxx.supabase.co -U postgres -d postgres
+```
+
+### Video Upload Fails
+- Check Cloudinary credentials
+- Verify file size limits
+- Test upload manually
+
+## Security Checklist
+
+- [x] HTTPS enabled (automatic with Railway/Vercel)
+- [x] Environment variables secured (not in code)
+- [x] Database credentials rotated
+- [x] Admin bot token separate
+- [x] CORS configured properly
+- [x] Rate limiting enabled
+
+## Backup Strategy
+
+**Database:**
+```bash
+# Manual backup
+pg_dump -h db.xxx.supabase.co -U postgres > backup.sql
+```
+
+**Automated:** Supabase has daily backups
+
+**Verification Videos:** Cloudinary has built-in backup
 
 ---
 
-**Made with ❤️ for Silent Hugs**
+**Need Help?** Open an issue or contact support@dategram.in
