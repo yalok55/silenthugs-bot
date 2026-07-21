@@ -3,8 +3,7 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
-// Supabase pooler configuration with proper options
-const poolConfig: any = {
+export const pool = new Pool({
   host: (process.env.DB_HOST || 'localhost').trim(),
   port: parseInt(process.env.DB_PORT || '5432'),
   user: (process.env.DB_USER || 'postgres').trim(),
@@ -16,14 +15,7 @@ const poolConfig: any = {
   max: 20,
   idleTimeoutMillis: 30000,
   connectionTimeoutMillis: 10000,
-};
-
-// Add options for Supabase pooler connection
-if (process.env.DB_HOST?.includes('pooler.supabase.com')) {
-  poolConfig.options = `-c search_path=public`;
-}
-
-export const pool = new Pool(poolConfig);
+});
 
 export const initDatabase = async () => {
   const client = await pool.connect();
